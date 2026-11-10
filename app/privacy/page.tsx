@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Bharat Paints",
@@ -11,6 +12,14 @@ export default function PrivacyPage() {
         <h1 className="text-display-lg font-bold text-navy-900 mb-8">
           Privacy Policy
         </h1>
+
+        <p className="mb-8 text-body text-gray-700">
+          For information about the WhatsApp test service, see the{" "}
+          <Link href="/privacy/whatsapp-pdf-pilot" className="font-semibold text-navy-900 underline underline-offset-2">
+            WhatsApp PDF Pilot Privacy Policy
+          </Link>
+          .
+        </p>
 
         <div className="prose prose-lg max-w-none space-y-6 text-body text-gray-700">
           <div>
