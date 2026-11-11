@@ -21,14 +21,15 @@ export default function WhatsAppPdfPilotPrivacyPage() {
 
       <section aria-labelledby="scope">
         <h2 id="scope" className="mb-3 text-display-sm font-bold text-navy-900">Who can use the pilot</h2>
-        <p>The pilot is restricted to a designated, verified test number. It returns a sample PDF containing test text. The current WhatsApp pilot does not retrieve or send Tally records, invoices, ledger statements, or customer accounting information. We will update this notice before enabling those features.</p>
+        <p>The pilot is restricted to a designated, verified test number. It can return a sample PDF containing test text or a PDF that the operator has placed in the local outbox. When the authorized user requests a named file, the agent sends that file to the configured recipient through WhatsApp. The pilot does not yet retrieve documents automatically from Tally.</p>
       </section>
 
       <section aria-labelledby="collection">
         <h2 id="collection" className="mb-3 text-display-sm font-bold text-navy-900">Information we receive and why</h2>
         <ul className="ml-5 list-disc space-y-2">
-          <li><strong>WhatsApp phone number.</strong> We use it to verify that the sender is allowed to run the test and to deliver the sample PDF to the designated test recipient.</li>
+          <li><strong>WhatsApp phone number.</strong> We use it to verify that the sender is allowed to use the pilot and to deliver the requested PDF to the designated recipient.</li>
           <li><strong>Incoming message and technical identifiers.</strong> WhatsApp may include the message text, sender number, message ID, business phone number ID, and related delivery or event details in the webhook. The pilot checks the sender and test command, uses the message ID to prevent duplicate replies, and uses the outcome of the Meta API request to troubleshoot sending failures.</li>
+          <li><strong>Selected PDF files.</strong> If the operator places a downloaded PDF in the outbox, the agent reads the named file after an authorized request and uploads it to Meta for delivery. These files may contain names, invoice details, account transactions, balances, or other information supplied by the operator. The operator should provide only files they are authorized to share with the designated recipient.</li>
           <li><strong>Privacy requests.</strong> If you contact us about your information, we use the contact details and information you provide to verify and respond to the request.</li>
         </ul>
         <p className="mt-3">We use pilot information for testing, operating, securing, and troubleshooting this service. We do not sell pilot information or use it for advertising or marketing.</p>
@@ -36,16 +37,16 @@ export default function WhatsAppPdfPilotPrivacyPage() {
 
       <section aria-labelledby="providers">
         <h2 id="providers" className="mb-3 text-display-sm font-bold text-navy-900">Service providers and disclosures</h2>
-        <p>Meta and WhatsApp operate the WhatsApp Business Platform and process the messages, phone numbers, technical information, and sample PDFs needed for delivery. During the pilot, Cloudflare Tunnel carries HTTPS webhook traffic to the Bharat Paints desktop. These providers handle information under their own terms and privacy policies.</p>
+        <p>Meta and WhatsApp operate the WhatsApp Business Platform and process the messages, phone numbers, technical information, and requested PDFs needed for delivery. During the pilot, Cloudflare Tunnel carries HTTPS webhook traffic to the Bharat Paints desktop. These providers handle information under their own terms and privacy policies.</p>
         <p className="mt-3">We may disclose information if required by applicable law or a valid legal request.</p>
         <p className="mt-3"><a className="break-words underline underline-offset-2" href="https://www.whatsapp.com/legal/privacy-policy">WhatsApp Privacy Policy</a> · <a className="break-words underline underline-offset-2" href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a></p>
       </section>
 
       <section aria-labelledby="retention">
         <h2 id="retention" className="mb-3 text-display-sm font-bold text-navy-900">Storage, retention, and safeguards</h2>
-        <p>The desktop keeps the designated test number in its local configuration. For accepted commands, the pilot stores a hashed message ID locally to avoid sending duplicate replies. The pilot does not store copies of incoming WhatsApp messages or test PDFs on the desktop. Console messages record delivery outcomes without including the message text.</p>
-        <p className="mt-3">We keep the test configuration and duplicate-prevention records while needed to run or troubleshoot the pilot. We remove records we control when they are no longer needed, subject to applicable legal or security needs. Copies in WhatsApp chats and records held by service providers are subject to their own controls and retention practices.</p>
-        <p className="mt-3">The pilot uses HTTPS for the webhook, checks Meta’s webhook signature, limits replies to the authorized number, and keeps integration credentials in local configuration.</p>
+        <p>The desktop keeps the designated test number in its local configuration. For accepted commands, the pilot stores a hashed message ID locally to avoid sending duplicate replies. The pilot does not store copies of incoming WhatsApp messages or synthetic test PDFs on the desktop. Downloaded PDFs placed in the outbox remain there until the operator removes them. The send operation reads the selected file and uploads it without creating another local copy. Console messages record delivery outcomes without including the message text.</p>
+        <p className="mt-3">We keep the pilot configuration and duplicate-prevention records while needed to run or troubleshoot the service. The operator should remove outbox PDFs after they are no longer needed. We remove records we control when they are no longer needed, subject to applicable legal or security needs. Copies in WhatsApp chats and records held by service providers are subject to their own controls and retention practices.</p>
+        <p className="mt-3">The pilot uses HTTPS for the webhook, checks Meta’s webhook signature, limits replies to the authorized number, restricts file selection to the designated outbox, and keeps integration credentials in local configuration.</p>
       </section>
 
       <section aria-labelledby="data-deletion">
