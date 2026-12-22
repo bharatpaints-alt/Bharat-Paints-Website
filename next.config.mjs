@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "export",
+  // Dynamic Next.js runtime required for server-only /api/leads. Static export cannot protect ERP credentials.
   reactStrictMode: true,
   images: {
     unoptimized: true,

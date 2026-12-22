@@ -117,7 +117,7 @@ export function AIPaintExpertSection() {
             Launch AI Paint Expert
           </Button>
           <p className="text-white/60 text-sm mt-4">
-            ✨ Available 24/7 • Response in &lt;1 second
+            Explore paint advice and product guidance
           </p>
         </motion.div>
       </div>

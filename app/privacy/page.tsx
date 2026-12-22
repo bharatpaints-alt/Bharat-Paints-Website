@@ -33,7 +33,7 @@ export default function PrivacyPage() {
               <li>Your name, phone number, and email address</li>
               <li>Your location and property details</li>
               <li>Project requirements and preferences</li>
-              <li>Payment information (for online orders)</li>
+              <li>Your preferred contact method and enquiry follow-up status</li>
             </ul>
           </div>
 
@@ -45,7 +45,8 @@ export default function PrivacyPage() {
               We use your information to:
             </p>
             <ul className="list-disc list-inside space-y-2 ml-4">
-              <li>Respond to your inquiries and provide quotes</li>
+              <li>Respond to your enquiries and provide quotes</li>
+              <li>Record enquiry details in our restricted-access employee ERP and associated Google Sheets so our team can follow up</li>
               <li>Deliver paint products and services</li>
               <li>Send you updates about promotions (with your consent)</li>
               <li>Improve our services and website</li>
@@ -58,13 +59,21 @@ export default function PrivacyPage() {
               3. Data Security
             </h2>
             <p>
-              We take data security seriously. Your personal information is protected by industry-standard security measures. We do not sell or share your data with third parties without consent.
+              We limit enquiry records to authorised Bharat Paints personnel. Our website and internal tools use service providers for hosting and data storage. We do not sell customer enquiry information. While no online system is risk-free, we take reasonable steps to protect personal information.
             </p>
           </div>
 
           <div>
             <h2 className="text-display-sm font-bold text-navy-900 mb-3">
-              4. Cookies
+              4. WhatsApp and Enquiry Follow-up
+            </h2>
+            <p>
+              If you choose to continue through WhatsApp, your message is handled by WhatsApp under its own privacy terms. Submitting a quote request lets our team contact you about that project. It does not automatically subscribe you to promotional messages.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-display-sm font-bold text-navy-900 mb-3">
+              5. Cookies
             </h2>
             <p>
               Our website uses cookies to improve your experience. You can control cookie settings in your browser.
@@ -73,7 +82,7 @@ export default function PrivacyPage() {
 
           <div>
             <h2 className="text-display-sm font-bold text-navy-900 mb-3">
-              5. Your Rights
+              6. Your Rights
             </h2>
             <p>
               You have the right to access, correct, or delete your personal information. Contact us at +91 93558 60009 to exercise these rights.
@@ -82,7 +91,7 @@ export default function PrivacyPage() {
 
           <div>
             <h2 className="text-display-sm font-bold text-navy-900 mb-3">
-              6. Contact Us
+              7. Contact Us
             </h2>
             <p>
               For privacy-related questions, please contact us at:
@@ -96,7 +105,7 @@ export default function PrivacyPage() {
           </div>
 
           <p className="text-xs text-gray-600 pt-8 border-t border-gray-300 mt-8">
-            Last updated: January 2025
+            Last updated: 22 December 2026
           </p>
         </div>
       </div>

@@ -4,10 +4,11 @@ import { Footer } from "@/components/layout/Footer";
 import "@/globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://bharat.giopaints.com'),
   icons: { icon: "/BHARAT_PAINTS_LOGO_jpg.jpeg" },
   title: "Bharat Paints — Paint Expert | Karnal",
   description:
-    "Trusted paint expert since 1976. Interior, exterior, waterproofing, and industrial coatings. Free consultation. Professional application. 10,000+ homes transformed. 200+ rice mills coated.",
+    "Bharat Paints, Karnal, since 1976. Explore interior and exterior paints, waterproofing, wood coatings, industrial coatings and painting services.",
   keywords: [
     "paints karnal",
     "interior painting",
