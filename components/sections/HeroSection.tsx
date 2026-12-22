@@ -73,9 +73,9 @@ export function HeroSection() {
             variants={itemVariants}
             className="text-5xl md:text-display-xl font-bold text-white mb-6 leading-tight"
           >
-            India's Most{" "}
+            Paints, Coatings &amp;{" "}
             <span className="bg-gradient-magenta bg-clip-text text-transparent">
-              Trusted Paint Experience
+              Expert Guidance
             </span>
           </motion.h1>
 
@@ -84,19 +84,9 @@ export function HeroSection() {
             variants={itemVariants}
             className="text-lg md:text-body-lg text-white/90 mb-8 max-w-2xl mx-auto"
           >
-            10,000+ homes transformed. 200+ rice mills coated. 100+ projects pan India.
-            Guaranteed quality with warranty since 1976.
+            Helping Karnal choose interior and exterior paints, waterproofing,
+            wood coatings and industrial finishing solutions since 1976.
           </motion.p>
-
-          {/* Trust Metrics */}
-          <motion.div
-            variants={itemVariants}
-            className="grid grid-cols-3 gap-6 md:gap-12 mb-8 max-w-lg mx-auto py-8"
-          >
-            <TrustMetric number="10,000+" label="Homes Transformed" />
-            <TrustMetric number="200+" label="Rice Mills" />
-            <TrustMetric number="100+" label="Projects Pan India" />
-          </motion.div>
 
           {/* CTAs */}
           <motion.div
@@ -137,17 +127,3 @@ export function HeroSection() {
   );
 }
 
-function TrustMetric({ number, label }: { number: string; label: string }) {
-  return (
-    <motion.div
-      whileInView={{ scale: [0.9, 1] }}
-      transition={{ duration: 0.5 }}
-      className="text-center"
-    >
-      <div className="text-3xl md:text-4xl font-bold text-gold-400 mb-1">
-        {number}
-      </div>
-      <p className="text-xs md:text-sm text-white/70 font-medium">{label}</p>
-    </motion.div>
-  );
-}
