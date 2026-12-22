@@ -4,26 +4,10 @@ import { motion } from "framer-motion";
 import { Award, Users, Building2, Clock } from "lucide-react";
 
 const trustItems = [
-  {
-    icon: Award,
-    stat: "48+",
-    label: "Years Experience",
-  },
-  {
-    icon: Users,
-    stat: "10,000+",
-    label: "Homes Transformed",
-  },
-  {
-    icon: Building2,
-    stat: "200+",
-    label: "Rice Mills Coated",
-  },
-  {
-    icon: Clock,
-    stat: "24/7",
-    label: "Support Available",
-  },
+  { icon: Award, stat: "Since 1976", label: "Family business heritage" },
+  { icon: Users, stat: "Consultation", label: "Paint and colour guidance" },
+  { icon: Building2, stat: "Project Supply", label: "Residential and industrial needs" },
+  { icon: Clock, stat: "Karnal", label: "Local paint and coating support" },
 ];
 
 const containerVariants = {
