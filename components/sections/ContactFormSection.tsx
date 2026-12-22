@@ -19,13 +19,17 @@ const contactSchema = z.object({
   customerType: z.enum(["homeowner", "contractor", "architect", "builder", "industrial"], {
     message: "Please select customer type",
   }),
-  requirement: z.string().min(10, "Please provide more details"),
+  requirement: z.string().min(10, "Please provide more details").max(1500),
+  consent: z.boolean().refine((checked) => checked, "Please agree to be contacted about your enquiry"),
+  website: z.string().max(100).optional(),
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
 
 export function ContactFormSection() {
   const [submitted, setSubmitted] = useState(false);
+  const [saveError, setSaveError] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
   const {
     register,
     handleSubmit,
@@ -34,18 +38,37 @@ export function ContactFormSection() {
     resolver: zodResolver(contactSchema),
   });
 
-  const onSubmit = (data: ContactFormData) => {
+  const onSubmit = async (data: ContactFormData) => {
+    setSubmitted(false);
+    setSaveError(false);
     const message = [
       "Hello Bharat Paints, I would like a quote.",
-      `Name: ${data.name}`,
-      `Mobile: ${data.phone}`,
-      `Location: ${data.location}`,
-      `Property: ${data.propertyType}`,
-      `Customer: ${data.customerType}`,
-      `Requirement: ${data.requirement}`,
+      "Name: " + data.name,
+      "Mobile: " + data.phone,
+      "Location: " + data.location,
+      "Property: " + data.propertyType,
+      "Customer: " + data.customerType,
+      "Requirement: " + data.requirement,
     ].join("\n");
-    window.open(`https://wa.me/919355860009?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-    setSubmitted(true);
+    const url = "https://wa.me/919355860009?text=" + encodeURIComponent(message);
+    setWhatsappUrl(url);
+
+    try {
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) throw new Error("Lead storage unavailable");
+      setSubmitted(true);
+    } catch {
+      // A failed ERP write must never display a misleading 'enquiry saved' message.
+      setSaveError(true);
+    }
+
+    // WhatsApp remains available even if ERP is temporarily unavailable.
+    // The explicit link below is important if a popup blocker prevents opening.
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -193,6 +216,19 @@ export function ContactFormSection() {
             )}
           </motion.div>
 
+          {/* Honeypot: visually hidden from people, detected by the public endpoint */}
+          <div className="absolute -left-[10000px]" aria-hidden="true">
+            <label htmlFor="quote-website">Leave this field blank</label>
+            <input id="quote-website" {...register("website")} type="text" tabIndex={-1} autoComplete="off" />
+          </div>
+          <div className="mb-6">
+            <label className="flex items-start gap-3 text-sm text-navy-900">
+              <input type="checkbox" {...register("consent")} className="mt-1" />
+              <span>I agree that Bharat Paints may contact me about my enquiry. See our <a className="underline" href="/privacy">Privacy Policy</a>.</span>
+            </label>
+            {errors.consent && <p className="text-red-600 text-xs mt-1">{errors.consent.message}</p>}
+          </div>
+
           {/* Submit Button */}
           <motion.div
             whileHover={{ scale: 1.02 }}
@@ -204,7 +240,7 @@ export function ContactFormSection() {
               disabled={isSubmitting}
               className="btn-lg btn-primary w-full"
             >
-              {isSubmitting ? "Opening WhatsApp..." : "Continue on WhatsApp"}
+              {isSubmitting ? "Saving enquiry..." : "Save Enquiry & Continue on WhatsApp"}
             </Button>
           </motion.div>
 
@@ -219,14 +255,24 @@ export function ContactFormSection() {
               >
                 <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0" />
                 <div>
-                  <p className="font-semibold text-green-900">Your WhatsApp message is ready</p>
+                  <p className="font-semibold text-green-900">Your enquiry has been saved</p>
                   <p className="text-sm text-green-700">
-                    Tap Send in WhatsApp to deliver your request. If WhatsApp did not open, use the chat link below.
+                    We have received your details. You can also send your request through WhatsApp using the link below.
                   </p>
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
+          {saveError && (
+            <div role="alert" className="p-4 mt-4 rounded-lg border border-amber-300 bg-amber-50 text-amber-900">
+              We could not save your enquiry in our system. Please use the WhatsApp link below to send your request directly.
+            </div>
+          )}
+          {whatsappUrl && (
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block underline text-navy-900">
+              Open WhatsApp with my enquiry details
+            </a>
+          )}
         </motion.form>
 
         {/* WhatsApp CTA */}
