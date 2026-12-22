@@ -4,6 +4,8 @@ import { Footer } from "@/components/layout/Footer";
 import "@/globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://bharat.giopaints.com'),
+  alternates: { canonical: '/' },
   icons: { icon: "/BHARAT_PAINTS_LOGO_jpg.jpeg" },
   title: "Bharat Paints — Paint Expert | Karnal",
   description:
